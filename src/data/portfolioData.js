@@ -83,7 +83,7 @@ export const portfolioData = {
       id: 1,
       role: "SQL Database Administrator",
       company: "Reliance Industries Limited",
-      duration: "05/2026 - Present",
+      duration: "05/2026 - 07/2026",
       location: "Jamnagar, India",
       description: [
         "Performing SQL Server database administration, monitoring, maintenance, and automation tasks.",
