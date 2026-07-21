@@ -1,19 +1,21 @@
 export const portfolioData = {
   name: "Varun Vishwakarma",
   role: "B.Tech CSE (Big Data Analytics) | Data Analyst | Researcher",
-  location: "Mehsana, Gujarat, India",
+  location: "Ahmedabad, India",
   email: "varunvishwa2395@gmail.com",
   phone: "6353135736",
   linkedin: "https://www.linkedin.com/in/varun-vishwakarma-b563731b2",
   github: "https://github.com/Varun23OP",
+  portfolioUrl: "https://varunsportfolio23.netlify.app",
   summary:
-    "Motivated and enthusiastic Computer Science undergraduate specializing in Big Data Analytics at Ganpat University with strong foundations in software development, data analysis, and database management. Proficient in C, C++, Java, Python, JavaScript, and SQL, with experience applying Object-Oriented Programming and DBMS concepts in academic projects. Skilled in building web and console-based applications. Passionate about data-driven solutions, problem-solving, and continuous learning, seeking opportunities to apply technical skills in software development and data analytics.",
+    "Computer Science undergraduate specializing in Big Data Analytics with practical experience in SQL Database Administration, Data Analytics, and Software Development. Currently contributing as a SQL Database Administrator Intern at Reliance Industries Limited, with hands-on exposure to SQL Server administration, database performance tuning, backup and recovery, security, and monitoring. Skilled in SQL, Python, Java, C++, JavaScript, DBMS, and cloud technologies, with a strong analytical mindset and passion for building reliable, scalable, and data-driven solutions. Proven leadership through organizing technical initiatives as an Event Manager at AWS Cloud Club. Eager to leverage technical expertise, problem-solving abilities, and continuous learning to contribute effectively in Database Administration, Data Engineering, Data Analytics, or Software Development roles.",
   skills: {
-    languages: ["C", "C++", "Java", "Python", "JavaScript", "HTML", "CSS"],
-    databases: ["SQL", "Relational Databases"],
+    languages: ["C", "C++", "Java", "Python", "JavaScript"],
+    databases: ["SQL", "Relational Databases", "SQL Server DBA"],
     coreConcepts: [
       "Object-Oriented Programming (OOP)",
-      "Database Management Systems",
+      "Database Management Systems (DBMS)",
+      "Data Analysis",
     ],
     softSkills: [
       "Problem Solving",
@@ -36,6 +38,17 @@ export const portfolioData = {
   projects: [
     {
       id: 1,
+      title: "Personal Portfolio Website",
+      techStack: "React, Vite, JavaScript, CSS",
+      description: [
+        "Built a modern, responsive personal portfolio website using React and Vite for fast performance and smooth user experience.",
+        "Showcases projects, skills, certifications, and professional experience in an interactive single-page application.",
+        "Deployed live on Netlify with continuous deployment; accessible at varunsportfolio23.netlify.app.",
+      ],
+      liveUrl: "https://varunsportfolio23.netlify.app",
+    },
+    {
+      id: 2,
       title: "E-Library System",
       techStack: "HTML, CSS, JavaScript",
       description: [
@@ -45,7 +58,7 @@ export const portfolioData = {
       ],
     },
     {
-      id: 2,
+      id: 3,
       title: "Aadhar Card Attendance System",
       techStack: "C, C++",
       description: [
@@ -55,7 +68,7 @@ export const portfolioData = {
       ],
     },
     {
-      id: 3,
+      id: 4,
       title: "Attendance System using Java and DBMS",
       techStack: "Java, SQL, DBMS",
       description: [
@@ -68,16 +81,28 @@ export const portfolioData = {
   experience: [
     {
       id: 1,
-      role: "Event Manager",
-      company: "AWS Cloud Club Ganpat University",
-      duration: "March 2026 - Present",
-      location: "Mehsana, Gujarat, India",
+      role: "SQL Database Administrator",
+      company: "Reliance Industries Limited",
+      duration: "05/2026 - Present",
+      location: "Jamnagar, India",
       description: [
-        "Managing events and activities for the AWS Cloud Club.",
+        "Performing SQL Server database administration, monitoring, maintenance, and automation tasks.",
+        "Supporting enterprise-level database operations for one of India's largest industrial conglomerates.",
       ],
     },
     {
       id: 2,
+      role: "Event Manager",
+      company: "AWS Cloud Club — Ganpat University",
+      duration: "03/2026 - Present",
+      location: "Mehsana, Gujarat, India",
+      description: [
+        "Organizing and managing cloud computing events, workshops, and tech sessions for student community.",
+        "Coordinating with AWS teams and university stakeholders for event logistics and outreach.",
+      ],
+    },
+    {
+      id: 3,
       role: "Community Impact & Advocacy Intern",
       company: "Jivanamasteya NGO",
       duration: "06/2025 - 06/2025",
@@ -91,8 +116,8 @@ export const portfolioData = {
     {
       id: 1,
       institution: "Institute of Computer Technology, Ganpat University",
-      degree: "Bachelor of Technology - BTech, Computer Science (Big Data Analytics)",
-      duration: "August 2024 - December 2028",
+      degree: "B.Tech — CSE (Big Data Analytics)",
+      duration: "08/2024 - 12/2028",
       location: "Mehsana, Gujarat, India",
       cgpa: "7.20",
     },
@@ -104,7 +129,7 @@ export const portfolioData = {
     "Java Fundamentals",
     "SQL and Relational Databases 101",
     "Python for Data Science",
-    "AWS Academy Graduate - Cloud Foundations - Training Badge",
+    "AWS Academy Graduate - Cloud Foundations (Training Badge)",
   ],
   languages: ["English", "Hindi", "Gujarati"],
 };

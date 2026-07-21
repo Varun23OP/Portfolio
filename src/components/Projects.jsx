@@ -16,7 +16,13 @@ const Projects = () => {
                 <FiFolder className="folder-icon" />
                 <div className="project-links">
                   <FiGithub className="icon-link" />
-                  <FiExternalLink className="icon-link" />
+                  {project.liveUrl ? (
+                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                      <FiExternalLink className="icon-link" />
+                    </a>
+                  ) : (
+                    <FiExternalLink className="icon-link" />
+                  )}
                 </div>
               </div>
               
