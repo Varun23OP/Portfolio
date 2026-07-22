@@ -1,42 +1,37 @@
-import React from 'react';
 import { portfolioData } from '../data/portfolioData';
-import { FiFolder, FiExternalLink, FiGithub } from 'react-icons/fi';
-import './Projects.css';
 
 const Projects = () => {
   return (
-    <section id="projects" className="projects-section section">
-      <div className="container">
-        <h2 className="section-title text-gradient">Featured Projects</h2>
-        
-        <div className="projects-grid">
-          {portfolioData.projects.map((project) => (
-            <div key={project.id} className="project-card glass-panel">
-              <div className="project-header">
-                <FiFolder className="folder-icon" />
-                <div className="project-links">
-                  <FiGithub className="icon-link" />
-                  {project.liveUrl ? (
-                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                      <FiExternalLink className="icon-link" />
-                    </a>
-                  ) : (
-                    <FiExternalLink className="icon-link" />
-                  )}
-                </div>
-              </div>
-              
-              <h3 className="project-title">{project.title}</h3>
-              <p className="project-tech">{project.techStack}</p>
-              
-              <ul className="project-desc">
-                {project.description.map((desc, i) => (
-                  <li key={i}>{desc}</li>
-                ))}
-              </ul>
+    <section id="projects">
+      <p className="eyebrow reveal">select * from projects</p>
+      <h2 className="section-title reveal">Projects</h2>
+      <div className="proj-grid reveal">
+        {portfolioData.projects.map((proj) => (
+          <div className="proj-card" key={proj.id}>
+            <p className="proj-query">
+              SELECT * FROM projects WHERE name = <span className="str">'{proj.queryName}'</span>;
+            </p>
+            <div className="proj-title">{proj.title}</div>
+            <p className="proj-desc">{proj.desc}</p>
+            <div className="proj-tags">
+              {proj.tags.map((tag, idx) => (
+                <span className="chip" key={idx}>
+                  {tag}
+                </span>
+              ))}
             </div>
-          ))}
-        </div>
+            {proj.linkUrl && (
+              <a
+                className="proj-link"
+                href={proj.linkUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {proj.linkText}
+              </a>
+            )}
+          </div>
+        ))}
       </div>
     </section>
   );

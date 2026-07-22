@@ -1,69 +1,73 @@
-import React, { useState, useEffect } from 'react';
-import { portfolioData } from '../data/portfolioData';
-import { FiMenu, FiX } from 'react-icons/fi';
+import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { HiMenu, HiX } from 'react-icons/hi';
 import './Navbar.css';
 
 const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const closeMobileMenu = () => setMobileMenuOpen(false);
 
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Contact', href: '#contact' },
+  const navItems = [
+    { label: 'home', path: '/' },
+    { label: 'about', path: '/about' },
+    { label: 'experience', path: '/experience' },
+    { label: 'projects', path: '/projects' },
+    { label: 'skills', path: '/skills' },
+    { label: 'contact', path: '/contact' },
   ];
 
   return (
-    <nav className={`navbar ${isScrolled ? 'scrolled glass-panel' : ''}`}>
-      <div className="navbar-container container">
-        <a href="#home" className="logo text-gradient">
-          {portfolioData.name.split(' ')[0]}<span>.</span>
-        </a>
+    <nav className="topbar">
+      <div className="topbar-inner">
+        <Link to="/" className="topbar-brand" onClick={closeMobileMenu}>
+          varun<span className="dot">.sql</span>
+        </Link>
 
-        {/* Desktop Menu */}
-        <ul className="nav-links">
-          {navLinks.map((link) => (
-            <li key={link.name}>
-              <a href={link.href}>{link.name}</a>
+        {/* Desktop Links */}
+        <ul className="topbar-links">
+          {navItems.map((item) => (
+            <li key={item.path}>
+              <NavLink
+                to={item.path}
+                className={({ isActive }) => (isActive ? 'active-nav-link' : '')}
+                end={item.path === '/'}
+              >
+                {item.label}
+              </NavLink>
             </li>
           ))}
         </ul>
 
-        {/* Mobile Menu Button */}
-        <button 
+        {/* Mobile Toggle Button */}
+        <button
           className="mobile-menu-btn"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle navigation menu"
         >
-          {isMobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+          {mobileMenuOpen ? <HiX size={24} /> : <HiMenu size={24} />}
         </button>
       </div>
 
-      {/* Mobile Menu */}
-      <div className={`mobile-menu glass-panel ${isMobileMenuOpen ? 'open' : ''}`}>
-        <ul>
-          {navLinks.map((link) => (
-            <li key={link.name}>
-              <a 
-                href={link.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {link.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {/* Mobile Drawer Navigation */}
+      {mobileMenuOpen && (
+        <div className="mobile-dropdown">
+          <ul className="mobile-nav-list">
+            {navItems.map((item) => (
+              <li key={item.path}>
+                <NavLink
+                  to={item.path}
+                  className={({ isActive }) => (isActive ? 'active-nav-link' : '')}
+                  onClick={closeMobileMenu}
+                  end={item.path === '/'}
+                >
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </nav>
   );
 };

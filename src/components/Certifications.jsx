@@ -1,22 +1,31 @@
-import React from 'react';
 import { portfolioData } from '../data/portfolioData';
-import { FiAward } from 'react-icons/fi';
-import './Certifications.css';
 
 const Certifications = () => {
   return (
-    <section id="certifications" className="certifications-section section">
-      <div className="container">
-        <h2 className="section-title text-gradient">Certifications</h2>
-        
-        <div className="cert-grid">
-          {portfolioData.certifications.map((cert, index) => (
-            <div key={index} className="cert-card glass-panel">
-              <FiAward className="cert-icon text-gradient" />
-              <p className="cert-title">{cert}</p>
+    <section id="certifications">
+      <p className="eyebrow reveal">select * from certifications</p>
+      <h2 className="section-title reveal">Certifications</h2>
+      <div className="cert-list reveal">
+        {portfolioData.certifications.map((cert, idx) => {
+          if (cert.url) {
+            return (
+              <a
+                className="cert-item"
+                key={idx}
+                href={cert.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="ok">✓</span> {cert.name}
+              </a>
+            );
+          }
+          return (
+            <div className="cert-item" key={idx}>
+              <span className="ok">✓</span> {cert.name}
             </div>
-          ))}
-        </div>
+          );
+        })}
       </div>
     </section>
   );
